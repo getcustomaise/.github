@@ -83,7 +83,7 @@ If you already use an AI coding agent, connect it directly to Customaise. Read, 
 }
 ```
 
-**19 tools, 5 resources and a script template.** Script lifecycle, tab control, browser context, visual DOM targeting, screenshots with element highlighting, WebMCP tool calls with HITL consent. Works with Claude Code, Cursor, Codex, Kiro, Antigravity, Claude Desktop and any MCP-compatible client, or as the `customaise` CLI for agents with a shell, including Grok Bot. Free includes 50 calls a day and 150 a week; Power User removes the limit.
+**21 tools, 5 resources and a script template.** Script lifecycle, tab control, browser context, visual DOM targeting, screenshots with element highlighting, Script Decisions controls and WebMCP tool calls with HITL consent. Works with Claude Code, Cursor, Codex, Kiro, Antigravity, Claude Desktop and any MCP-compatible client, or as the `customaise` CLI for agents with a shell, including Grok Bot. Free includes 50 calls a day and 150 a week; Power User removes the limit.
 
 [MCP docs and source](https://github.com/getcustomaise/customaise-mcp) · [Package on npm](https://www.npmjs.com/package/@customaise/mcp)
 
