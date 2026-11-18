@@ -55,6 +55,12 @@ The Chat that writes your scripts does not have to run on our servers.
 - **Your own key.** Save a Google AI Studio or OpenRouter key on your Account page and pick any model that key serves. Hold both at once; each model runs on its own provider's key, billed by that provider. Power User.
 - **On-device.** Gemini Nano, covered in the section above. No key, no server, no network call.
 
+## Script Decisions
+
+A script can stop and ask a typed question about what it found, then act on the answer in ordinary code: does this message need a reply, which team should get it, how urgent is it. Declare `@grant CM_decisions`, write the questions out in the script, and choose its provider in the Decisions menu: Jev from TypeSafe, the OpenAI Decisions API, or the Gemini Decisions API from Google, which also reads audio, video and PDF documents. Each answer comes back with probabilities your code can act on, billed to your own provider key. Power User.
+
+[How Script Decisions works](https://customaise.com/learn/script-decisions)
+
 ## From spotting to sharing
 
 The full arc of working with Customaise, one page at a time:
@@ -114,6 +120,7 @@ Every capability a script or agent wants is declared up front and enforced by th
 - [Chrome Web Store](https://chromewebstore.google.com/detail/customaise/anmpijcpaobaabcdncjjmnhdeibipmko)
 - [Learn UserScripts](https://customaise.com/learn/userscripts)
 - [Learn AgentScripts](https://customaise.com/learn/agentscripts)
+- [Learn Script Decisions](https://customaise.com/learn/script-decisions)
 - [Report a bug](https://github.com/getcustomaise/feedback/issues/new?template=bug_report.md)
 - [Request a feature](https://github.com/getcustomaise/feedback/issues/new?template=feature_request.md)
 - [Changelog](https://github.com/getcustomaise/feedback/blob/main/CHANGELOG.md)
