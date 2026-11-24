@@ -61,6 +61,12 @@ A script can stop and ask a typed question about what it found, then act on the 
 
 [How Script Decisions works](https://customaise.com/learn/script-decisions)
 
+## Script Remotes
+
+A script can make a remote for your phone, and each tap runs the script's tools in the signed-in tab on your computer: tick the items, pick the rows, send the note. Your agent gives you the link, and the remote can hand your choices back to it. A remote keeps one link: when your agent improves the script, the remote you have open updates by itself. It is encrypted with a key that only the link carries, it runs in a locked frame, and every tool it calls follows your approval rules. Declare `@grant CM_remote`, and turn on Remote HITL Approvals in your account. Power User.
+
+[How Script Remotes works](https://customaise.com/learn/script-remotes)
+
 ## From spotting to sharing
 
 The full arc of working with Customaise, one page at a time:
@@ -70,7 +76,7 @@ The full arc of working with Customaise, one page at a time:
 3. **You see it work.** The first change lands. The AI writes the script, tests it on the live page, and installs it.
 4. **You improve it.** Stack more fixes. The script grows with you.
 5. **You go deeper.** Bigger ask, same flow. Connect your IDE through the MCP server. Read, write, and debug from the same chat you ship code in.
-6. **You give your agent tools.** AgentScripts turn the page into tools your agent can call, in your signed-in browser session.
+6. **You give your agent tools.** AgentScripts turn the page into tools your agent can call, in your signed-in browser session. A script can also hand you a remote for your phone, whose buttons run those tools.
 7. **You control it.** Allow, prompt, or deny per tool. Approve sensitive calls from your phone if you're not at your desk.
 8. **You share it.** Publish once, auto-updates for every subscriber.
 
@@ -83,13 +89,13 @@ If you already use an AI coding agent, connect it directly to Customaise. Read, 
   "mcpServers": {
     "customaise": {
       "command": "npx",
-      "args": ["-y", "@customaise/mcp"]
+      "args": ["-y", "-p", "@customaise/mcp", "customaise-mcp"]
     }
   }
 }
 ```
 
-**21 tools, 5 resources and a script template.** Script lifecycle, tab control, browser context, visual DOM targeting, screenshots with element highlighting, Script Decisions controls and WebMCP tool calls with HITL consent. Works with Claude Code, Cursor, Codex, Kiro, Antigravity, Claude Desktop and any MCP-compatible client, or as the `customaise` CLI for agents with a shell, including Grok Bot. Free includes 50 calls a day and 150 a week; Power User removes the limit.
+**26 tools, 6 resources and a script template.** Script lifecycle, tab control, browser context, visual DOM targeting, screenshots with element highlighting, Script Decisions controls, hand-overs from Script Remotes and WebMCP tool calls with HITL consent. Works with Claude Code, Cursor, Codex, Kiro, Antigravity, Claude Desktop and any MCP-compatible client, or as the `customaise` CLI for agents with a shell, including Grok Bot. Free includes 50 calls a day and 150 a week; Power User removes the limit.
 
 [MCP docs and source](https://github.com/getcustomaise/customaise-mcp) · [Package on npm](https://www.npmjs.com/package/@customaise/mcp)
 
@@ -109,7 +115,7 @@ Every capability a script or agent wants is declared up front and enforced by th
 ## Pricing
 
 - **Free.** Full editor, full script lifecycle, monthly in-browser AI, and 50 MCP or CLI calls a day (150 a week).
-- **Power User.** $9 / £7 / €9 a month, or $72 / £60 / €72 a year. Unlimited MCP and CLI, cross-device sync, publishing and Send links, your own AI keys and model servers, Script Decisions, a larger in-browser AI allowance and remote HITL approvals.
+- **Power User.** $9 / £7 / €9 a month, or $72 / £60 / €72 a year. Unlimited MCP and CLI, cross-device sync, publishing and Send links, your own AI keys and model servers, Script Decisions, Script Remotes, a larger in-browser AI allowance and remote HITL approvals.
 - **Token Packs.** $9 / £7 / €9 for 10M tokens, valid for 12 months. No subscription required.
 
 [See full pricing](https://customaise.com/pricing)
@@ -121,6 +127,7 @@ Every capability a script or agent wants is declared up front and enforced by th
 - [Learn UserScripts](https://customaise.com/learn/userscripts)
 - [Learn AgentScripts](https://customaise.com/learn/agentscripts)
 - [Learn Script Decisions](https://customaise.com/learn/script-decisions)
+- [Learn Script Remotes](https://customaise.com/learn/script-remotes)
 - [Report a bug](https://github.com/getcustomaise/feedback/issues/new?template=bug_report.md)
 - [Request a feature](https://github.com/getcustomaise/feedback/issues/new?template=feature_request.md)
 - [Changelog](https://github.com/getcustomaise/feedback/blob/main/CHANGELOG.md)
