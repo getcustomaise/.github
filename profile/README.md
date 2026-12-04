@@ -20,7 +20,7 @@ It does not have to be.
 
 ## What Customaise does
 
-Customaise is a Chrome extension that lets you change how any website looks, behaves, and talks to your AI agents. Describe what you want in plain language, point at the element, or just speak. An autonomous agent plans the change, writes the code, tests it, and installs it. The change runs automatically every time you visit that page.
+Customaise is a Chrome extension that lets you change how any website looks, behaves, and talks to your AI agents. Describe what you want in plain language, point at the element, or just speak. An autonomous agent writes the code, tests it on the live page, and installs it. The change runs automatically every time you visit that page.
 
 No coding. No developer tools. No tickets to file. You see a problem, you describe it, it gets fixed.
 
@@ -33,19 +33,17 @@ Both run on the same metadata-block model and install the same way. UserScripts 
 
 Same file, different surface. Pick the one that fits the problem.
 
-## The Browser Agent tests your scripts
+## The chat tests your scripts
 
-Writing a script is the easy half. Knowing it actually works on the live page is the rest, and that is the Browser Agent's job.
+Writing a script is the easy half. Knowing it actually works on the live page is the rest, and the chat does that part too.
 
-When Chat builds or revises a script, it can deploy the Browser Agent to check the result. The agent reloads the page, drives it the way you would (clicking, typing, dragging, keyboard shortcuts), and reports PASS, FAIL, or INCONCLUSIVE against the criteria it was given, with the observations behind the verdict. "Clicking the dark mode toggle switches the background and leaves every label readable" is the shape of question it answers.
+When it builds or changes a script, it reloads the page, looks at the result, and clicks and types as you would. It uses real clicks and keystrokes rather than synthetic events, so canvas apps and sites that ignore scripted clicks respond to it the way they respond to you. An action it cannot carry out reports failure instead of pretending, and a bar at the top of the page shows what it is doing and lets you stop it.
 
-Input arrives as real browser input rather than synthetic events, so canvas apps and sites that ignore scripted clicks respond to it the way they respond to you. An action it cannot carry out says so instead of reporting success, which is what makes a FAIL worth acting on.
-
-It runs on Gemini Computer Use, so it needs a Google model to drive it. On a model that cannot, the tool is withheld and the reason is shown.
+Before it first looks at or uses a site, it asks you, once per chat and site, unless you turned on Full access. Every WebMCP tool it touches passes the same consent gate as everything else.
 
 ## On-device AI (Chrome 148+)
 
-Chrome 148+ ships with built-in Gemini Nano via the Prompt API. Pick Nano as the model in Chat for prompts that stay on your device, or declare `@grant CM_promptAI` in a script and call `await CM_promptAI(prompt, opts?)` directly. No API key, no per-call cost, no inference network call. Single-shot prompts, streaming, multi-turn sessions, and image and audio analysis are all supported.
+Chrome 148+ ships with built-in Gemini Nano via the Prompt API. Declare `@grant CM_promptAI` in a script and call `await CM_promptAI(prompt, opts?)` directly. No API key, no per-call cost, no inference network call. Single-shot prompts, streaming, multi-turn sessions, and image and audio analysis are all supported.
 
 ## Bring your own model
 
@@ -53,7 +51,6 @@ The Chat that writes your scripts does not have to run on our servers.
 
 - **Your own hardware.** Point Customaise at llama.cpp, Ollama, LM Studio or vLLM and that model joins the Chat model picker beside the cloud ones. Over localhost, or a Tailscale name when the machine is a rig in another room. Prompts go from the browser straight to your server, so they draw no tokens: the request never reaches us to be counted. Power User.
 - **Your own key.** Save a Google AI Studio or OpenRouter key on your Account page and pick any model that key serves. Hold both at once; each model runs on its own provider's key, billed by that provider. Power User.
-- **On-device.** Gemini Nano, covered in the section above. No key, no server, no network call.
 
 ## Script Decisions
 
@@ -95,7 +92,7 @@ If you already use an AI coding agent, connect it directly to Customaise. Read, 
 }
 ```
 
-**26 tools, 6 resources and a script template.** Script lifecycle, tab control, browser context, visual DOM targeting, screenshots with element highlighting, Script Decisions controls, hand-overs from Script Remotes and WebMCP tool calls with HITL consent. Works with Claude Code, Cursor, Codex, Kiro, Antigravity, Claude Desktop and any MCP-compatible client, or as the `customaise` CLI for agents with a shell, including Grok Bot. Free includes 50 calls a day and 150 a week; Power User removes the limit.
+**26 tools, 6 resources and a script template.** Script lifecycle, tab control, browser context, visual DOM targeting, screenshots with element highlighting, Script Decisions controls, hand-overs from Script Remotes and WebMCP tool calls with HITL consent. Agents that support skills load Customaise's guides as skills when they need them. Works with Claude Code, Cursor, Codex, Kiro, Antigravity, Claude Desktop and any MCP-compatible client, or as the `customaise` CLI for agents with a shell, including Grok Bot. Free includes 50 calls a day and 150 a week; Power User removes the limit.
 
 [MCP docs and source](https://github.com/getcustomaise/customaise-mcp) · [Package on npm](https://www.npmjs.com/package/@customaise/mcp)
 
@@ -116,7 +113,7 @@ Every capability a script or agent wants is declared up front and enforced by th
 
 - **Free.** Full editor, full script lifecycle, monthly in-browser AI, and 50 MCP or CLI calls a day (150 a week).
 - **Power User.** $9 / £7 / €9 a month, or $72 / £60 / €72 a year. Unlimited MCP and CLI, cross-device sync, publishing and Send links, your own AI keys and model servers, Script Decisions, Script Remotes, a larger in-browser AI allowance and remote HITL approvals.
-- **Token Packs.** $9 / £7 / €9 for 10M tokens, valid for 12 months. No subscription required.
+- **Token Packs.** $9 / £7 / €9 for 4M tokens, valid for 12 months. No subscription required.
 
 [See full pricing](https://customaise.com/pricing)
 
